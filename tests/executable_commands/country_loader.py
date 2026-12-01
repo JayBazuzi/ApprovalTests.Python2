@@ -1,3 +1,4 @@
+import importlib
 from collections.abc import Iterable
 from typing import Any
 
@@ -11,7 +12,7 @@ from tests.executable_commands.country import Country
 class CountryLoader(ExecutableCommand, Loader[list[Country]]):
     @override
     def load(self) -> list[Country]:
-        pass
+        raise NotImplementedError("CountryLoader.load is not implemented")
 
     @override
     def get_command(self) -> str:
@@ -41,7 +42,8 @@ class CountryLoader(ExecutableCommand, Loader[list[Country]]):
 {data}"""
 
     def connect_to_database(self) -> tuple[Any, Any]:
-        import mariadb  # you need to uncomment this in the requirements.tests.txt
+        # you need to uncomment mariadb in the requirements.tests.txt
+        mariadb = importlib.import_module("mariadb")
 
         conn = mariadb.connect(user="root", password="", port=3306, database="sakila")
         cursor = conn.cursor()
