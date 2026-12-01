@@ -1,3 +1,4 @@
+import importlib
 import inspect
 import json
 import os
@@ -59,9 +60,9 @@ def is_windows_os() -> bool:
 
 def create_empty_file(file_path: str) -> None:
     try:
-        import empty_files.empty_files
+        empty_files_module = importlib.import_module("empty_files.empty_files")
 
-        empty_files.empty_files.create_empty_file(file_path)
+        empty_files_module.create_empty_file(file_path)
     except ImportError as e:
         print("Error importing empty_files", e)
         raise
