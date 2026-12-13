@@ -1,0 +1,40 @@
+name: Check supported Python versions
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"  # weekly, Monday
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'approvals/ApprovalTests.Python'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: pip install setuptools requests
+      - name: Open an issue if the supported Python versions are out of date
+        run: |
+          report=$(python -m setup.check_python_versions)
+          echo "$report"
+          if [ -z "$report" ]; then
+            exit 0
+          fi
+          open_issues=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq length)
+          if [ "$open_issues" != "0" ]; then
+            echo "An open issue already exists."
+            exit 0
+          fi
+          gh issue create --title "$TITLE" --body "$report
+
+          Found by the [weekly Python version check]($RUN_URL)."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: Update supported Python versions
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
