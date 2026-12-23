@@ -2,6 +2,17 @@
 
 A minimal [approval testing](https://approvaltests.com/) library for Python 2.7, using only the standard library.
 
+## Install
+
+```sh
+pip install git+https://github.com/JayBazuzi/ApprovalTests.Python2
+```
+
+The distribution is named `approvaltests-python2`, and you import it as `approvaltests`.
+Don't install it alongside the `approvaltests` distribution from PyPI, because both use that import name.
+
+## Use
+
 ```python
 import unittest
 
@@ -26,5 +37,6 @@ Sort dictionaries and sets before passing them to `verify_all`.
 ./build-and-test
 ```
 
-The first run builds CPython 2.7.18 from source, which needs git, make, and a C compiler.
+The first run builds CPython 2.7.18 from source, which needs git, make, a C compiler, and the zlib development headers.
+The package check needs Python 3.10 or later as `python3`, with its `venv` module, and access to PyPI.
 To use an existing interpreter, set `PYTHON27` to its path.

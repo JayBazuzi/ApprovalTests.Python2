@@ -5,3 +5,14 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 python="${PYTHON27:-$(./get-python27)}"
 "$python" -B -m unittest discover -s tests -t . "$@"
+
+# Checks that the package installs into a clean Python 2.7 environment.
+tools="$PWD/.ignore/build-tools"
+package_env="$PWD/.ignore/package-env"
+python3 -m venv "$tools"
+"$tools/bin/python" -m pip install --quiet --disable-pip-version-check -r requirements-build.txt
+"$tools/bin/python" -m virtualenv --quiet --clear --no-periodic-update -p "$python" "$package_env"
+"$package_env/bin/python" -m pip install --quiet --disable-pip-version-check --no-python-version-warning .
+cd / # so that the import cannot find the source tree
+"$package_env/bin/python" -B -c 'from approvaltests import verify, verify_all'
+echo "Package installs and imports."
