@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+python="${PYTHON27:-$(./get-python27)}"
+"$python" -B -m unittest discover -s tests -t . "$@"

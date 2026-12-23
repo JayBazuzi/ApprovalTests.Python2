@@ -1,0 +1,4 @@
+Prices
+
+coffee: 3
+tea: 2

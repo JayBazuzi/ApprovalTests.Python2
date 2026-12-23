@@ -1,0 +1,4 @@
+.ignore/
+.python27/
+*.pyc
+*.received.*
